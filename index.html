@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISLAMIC STUDY | ইসলামের আলো</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #071f19;
+  --green2: #0d3528;
+  --gold: #d8b56a;
+  --cream: #f5f0e4;
+  --muted: #b9c8bf;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--green);
+  color: var(--cream);
+  font-family: 'Noto Sans Bengali', sans-serif;
+  line-height: 1.8;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(5, 25, 19, .96);
+  border-bottom: 1px solid #ffffff18;
+  padding: 13px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.logo {
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 20px;
+}
+.logo span { color: white; }
+nav { display: flex; gap: 22px; flex-wrap: wrap; }
+nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+}
+nav a:hover { color: var(--gold); }
+
+.hero {
+  min-height: 570px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 70px 20px;
+  background:
+    linear-gradient(#061b15a8, #061b15e8),
+    url("https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1800&q=85")
+    center/cover no-repeat;
+}
+.hero-content { max-width: 800px; }
+.hero .arabic {
+  font-family: 'Amiri', serif;
+  font-size: clamp(35px, 6vw, 65px);
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 48px);
+  margin-bottom: 15px;
+}
+.hero p { color: #e0e8e2; font-size: 16px; }
+.hero a, .gold-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 11px 25px;
+  background: var(--gold);
+  color: #10251b;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+section { padding: 75px 8%; }
+.section-title {
+  text-align: center;
+  margin-bottom: 38px;
+}
+.section-title h2 {
+  font-size: 29px;
+  color: var(--gold);
+}
+.section-title p { color: var(--muted); font-size: 14px; }
+
+.quote {
+  background: var(--green2);
+  text-align: center;
+  border-top: 1px solid #d8b56a33;
+  border-bottom: 1px solid #d8b56a33;
+}
+.quote .arabic {
+  font-family: 'Amiri', serif;
+  font-size: 35px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.quote p { max-width: 750px; margin: auto; }
+
+.radio-layout {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 25px;
+  align-items: stretch;
+}
+.radio-card, .side-card, .info-card {
+  background: var(--green2);
+  border: 1px solid #d8b56a38;
+  border-radius: 12px;
+  padding: 27px;
+}
+.radio-card h3 { color: var(--gold); font-size: 23px; }
+.radio-card p { color: var(--muted); margin: 8px 0 18px; }
+audio { width: 100%; margin: 15px 0; }
+.radio-note { font-size: 12px; color: var(--muted); }
+.side-card h3 { color: var(--gold); margin-bottom: 10px; }
+.side-card a { color: var(--cream); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.info-card {
+  transition: .25s;
+}
+.info-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+}
+.info-card .symbol {
+  font-size: 30px;
+  color: var(--gold);
+}
+.info-card h3 { color: var(--gold); margin: 8px 0; }
+.info-card p { color: var(--muted); font-size: 14px; }
+.info-card a {
+  display: inline-block;
+  color: var(--gold);
+  margin-top: 13px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.dua {
+  background: var(--green2);
+  border-left: 3px solid var(--gold);
+  padding: 22px;
+  margin-bottom: 17px;
+  border-radius: 7px;
+}
+.dua .arabic {
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  color: var(--gold);
+  text-align: right;
+  direction: rtl;
+}
+.dua p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+.history {
+  background: linear-gradient(120deg, #0d3528, #071f19);
+}
+.history-box {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+.history-box p { color: var(--muted); margin-top: 12px; }
+
+footer {
+  padding: 35px 20px;
+  text-align: center;
+  background: #04130f;
+  border-top: 1px solid #d8b56a33;
+}
+footer .logo { margin-bottom: 10px; }
+footer p { color: var(--muted); font-size: 12px; }
+
+@media(max-width: 800px) {
+  header { flex-direction: column; }
+  nav { justify-content: center; gap: 13px; }
+  .radio-layout { grid-template-columns: 1fr; }
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media(max-width: 520px) {
+  .grid { grid-template-columns: 1fr; }
+  section { padding: 55px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">☾ <span>ISLAMIC</span> STUDY</div>
+  <nav>
+    <a href="#home">হোম</a>
+    <a href="#radio">কুরআন রেডিও</a>
+    <a href="#quran">কুরআন</a>
+    <a href="#dua">দোয়া</a>
+    <a href="#knowledge">ইসলামিক জ্ঞান</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <h1>আলো ছড়িয়ে পড়ুক জীবনের প্রতিটি পথে</h1>
+    <p>কুরআন, সুন্নাহ ও ইসলামের সৌন্দর্য জানার একটি ছোট্ট প্রচেষ্টা।</p>
+    <a href="#quran">অন্বেষণ শুরু করুন ↓</a>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="arabic">إِنَّ مَعَ الْعُسْرِ يُسْرًا</div>
+  <p>নিশ্চয়ই কষ্টের সাথে স্বস্তি রয়েছে।</p>
+  <p style="margin-top:8px;color:var(--gold)">— সূরা আশ-শারহ, ৯৪:৬</p>
+</section>
+
+<section id="radio">
+  <div class="section-title">
+    <h2>কুরআন রেডিও</h2>
+    <p>শুনুন পবিত্র কুরআনের তিলাওয়াত</p>
+  </div>
+
+  <div class="radio-layout">
+    <div class="radio-card">
+      <h3>☾ Live Quran Radio</h3>
+      <p>লাইভ কুরআন তিলাওয়াত শুনতে নিচের Play বাটনে চাপ দিন।</p>
+
+      <audio controls preload="none">
+        <source src="https://radio.trtel.vip/aac" type="audio/aac">
+        আপনার ব্রাউজার অডিও প্লে করতে পারছে না।
+      </audio>
+
+      <div class="radio-note">
+        এটি একটি বাইরের লাইভ অডিও স্ট্রিম। স্ট্রিম বন্ধ থাকলে প্লে নাও হতে পারে।
+      </div>
+    </div>
+
+    <div class="side-card">
+      <h3>কুরআনের সাথে থাকুন</h3>
+      <p>প্রতিদিন কিছু সময় কুরআন তিলাওয়াত, অর্থ বোঝা এবং আমলের জন্য রাখুন।</p>
+      <a href="https://quran.com/" target="_blank" rel="noopener">কুরআন পড়ুন ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="quran">
+  <div class="section-title">
+    <h2>আল-কুরআন</h2>
+    <p>আল্লাহর বাণী—মানবজাতির জন্য হিদায়াত</p>
+  </div>
+
+  <div class="grid">
+    <div class="info-card">
+      <div class="symbol">۞</div>
+      <h3>সূরা আল-ফাতিহা</h3>
+      <p>কুরআনের প্রথম সূরা। এতে রয়েছে আল্লাহর প্রশংসা ও সঠিক পথের প্রার্থনা।</p>
+      <a href="https://quran.com/1" target="_blank" rel="noopener">সূরাটি পড়ুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">۞</div>
+      <h3>সূরা আল-কাহফ</h3>
+      <p>গুহাবাসীদের ঘটনা এবং ঈমান ও পরীক্ষার গুরুত্বপূর্ণ শিক্ষা।</p>
+      <a href="https://quran.com/18" target="_blank" rel="noopener">সূরাটি পড়ুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">۞</div>
+      <h3>সূরা আর-রহমান</h3>
+      <p>আল্লাহর অসংখ্য নিয়ামতের কথা স্মরণ করিয়ে দেয়।</p>
+      <a href="https://quran.com/55" target="_blank" rel="noopener">সূরাটি পড়ুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">۞</div>
+      <h3>সূরা ইয়াসিন</h3>
+      <p>কুরআনের গুরুত্বপূর্ণ একটি সূরা।</p>
+      <a href="https://quran.com/36" target="_blank" rel="noopener">সূরাটি পড়ুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">۞</div>
+      <h3>সূরা আল-মুলক</h3>
+      <p>সৃষ্টিজগত ও আল্লাহর ক্ষমতার নিদর্শন নিয়ে চিন্তার আহ্বান।</p>
+      <a href="https://quran.com/67" target="_blank" rel="noopener">সূরাটি পড়ুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">۞</div>
+      <h3>সম্পূর্ণ কুরআন</h3>
+      <p>১১৪টি সূরা পড়ুন, অনুবাদ দেখুন এবং তিলাওয়াত শুনুন।</p>
+      <a href="https://quran.com/" target="_blank" rel="noopener">কুরআন খুলুন ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="dua">
+  <div class="section-title">
+    <h2>দোয়া ও যিকির</h2>
+    <p>প্রতিদিনের জীবনে আল্লাহকে স্মরণ করুন</p>
+  </div>
+
+  <div class="dua">
+    <div class="arabic">رَبِّ زِدْنِي عِلْمًا</div>
+    <p><b>উচ্চারণ:</b> রব্বি যিদনী ইলমা।</p>
+    <p><b>অর্থ:</b> হে আমার রব! আমার জ্ঞান বৃদ্ধি করে দিন।</p>
+    <p>সূরা ত্ব-হা, ২০:১১৪</p>
+  </div>
+
+  <div class="dua">
+    <div class="arabic">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</div>
+    <p><b>উচ্চারণ:</b> রব্বানা আতিনা ফিদ্দুনিয়া হাসানাতাও ওয়া ফিল আখিরাতি হাসানাতাও ওয়া কিনা আযাবান নার।</p>
+    <p><b>অর্থ:</b> হে আমাদের রব! আমাদের দুনিয়াতে কল্যাণ দিন, আখিরাতেও কল্যাণ দিন এবং আমাদের আগুনের শাস্তি থেকে রক্ষা করুন।</p>
+    <p>সূরা আল-বাকারা, ২:২০১</p>
+  </div>
+
+  <div class="dua">
+    <div class="arabic">أَسْتَغْفِرُ اللَّهَ</div>
+    <p><b>উচ্চারণ:</b> আস্তাগফিরুল্লাহ।</p>
+    <p><b>অর্থ:</b> আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি।</p>
+  </div>
+</section>
+
+<section id="knowledge" class="history">
+  <div class="section-title">
+    <h2>ইসলামিক জ্ঞান</h2>
+    <p>জানুন, শিখুন এবং জীবনে আমল করুন</p>
+  </div>
+
+  <div class="grid">
+    <div class="info-card">
+      <div class="symbol">☪</div>
+      <h3>হাদিস</h3>
+      <p>রাসূলুল্লাহ ﷺ-এর বাণী ও শিক্ষা সম্পর্কে জানুন।</p>
+      <a href="https://sunnah.com/" target="_blank" rel="noopener">হাদিস পড়ুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">✧</div>
+      <h3>ইসলামের ইতিহাস</h3>
+      <p>নবী-রাসূল, সাহাবি ও ইসলামের ইতিহাস সম্পর্কে জানুন।</p>
+      <a href="https://www.islamic-relief.org/" target="_blank" rel="noopener">আরও জানুন ↗</a>
+    </div>
+
+    <div class="info-card">
+      <div class="symbol">☾</div>
+      <h3>নামাজ</h3>
+      <p>নামাজের গুরুত্ব, নিয়ম ও শিক্ষা সম্পর্কে জানুন।</p>
+      <a href="https://islamqa.info/en" target="_blank" rel="noopener">বিস্তারিত পড়ুন ↗</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="history-box">
+    <div class="section-title">
+      <h2>জ্ঞান অর্জন একটি সুন্দর যাত্রা</h2>
+    </div>
+    <p>
+      ইসলাম সম্পর্কে শেখার ক্ষেত্রে নির্ভরযোগ্য কুরআন, সহিহ হাদিস
+      এবং যোগ্য আলেমদের ব্যাখ্যার ওপর গুরুত্ব দিন।
+      যা শিখবেন, তা নিজের জীবনে প্রয়োগ করার চেষ্টা করুন।
+    </p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="logo">☾ ISLAMIC STUDY</div>
+  <p>কুরআন ও সুন্নাহর আলোয় জ্ঞান অর্জনের প্রচেষ্টা।</p>
+  <p style="margin-top:8px">© 2026 ISLAMIC STUDY</p>
+</footer>
+
+</body>
+</html>
